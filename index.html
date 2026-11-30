@@ -8,15 +8,16 @@
 :root{--brand:#0b2242;--navy:#142744;--navy2:#203b61;--red:#c92535;--yellow:#f5c400;--bg:#f3f5f8;--ink:#18263b;--muted:#6b7789;--line:#e2e7ee;--green:#21865a}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);font:14px/1.45 "Inter","Segoe UI",Arial,sans-serif;color:var(--ink)}
 /* === Header dashboard === */
-header{background:var(--brand);color:#fff;padding:18px clamp(16px,4vw,48px) 22px;border-bottom:4px solid var(--yellow)}
-header .top{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
-.headleft{flex:1 1 0;min-width:0}
-.hlogo{height:clamp(30px,3.2vw,42px);width:auto;max-width:100%;display:block;margin:0 0 16px -2px}
-h1{font-size:clamp(20px,3vw,30px);margin:0;letter-spacing:.5px;font-weight:800}header p{margin:5px 0 0;color:#d0dcec}
-.tag{border:1px solid #ffffff55;border-radius:20px;padding:7px 12px;font-size:11px;letter-spacing:1px}
+header{background:var(--brand);color:#fff;padding:10px clamp(16px,3vw,36px);border-bottom:3px solid var(--yellow)}
+header .top{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:nowrap}
+.headleft{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.hlogo{height:30px;width:auto;max-width:100%;display:block;flex:none}
+.htitle{border-left:1px solid #ffffff33;padding-left:22px}
+h1{font-size:clamp(16px,1.8vw,21px);margin:0;letter-spacing:.5px;font-weight:800;line-height:1.2}header p{margin:2px 0 0;color:#d0dcec;font-size:12px}
+.tag{border:1px solid #ffffff55;border-radius:20px;padding:5px 12px;font-size:10px;letter-spacing:1px;white-space:nowrap}
 .headright{display:flex;align-items:center;gap:12px;flex-wrap:wrap;flex:none}
-@media(max-width:1500px){.tag{display:none}}
-.hbtn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #ffffff66;border-radius:20px;background:transparent;color:#fff;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+@media(max-width:1200px){.tag{display:none}}
+.hbtn{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid #ffffff66;border-radius:20px;background:transparent;color:#fff;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
 #logoutBtn{background:var(--red);border-color:var(--red);color:#fff}#logoutBtn:hover{background:#a81d2b;border-color:#a81d2b}.hbtn svg{width:16px;height:16px}
 .hbtn:focus-visible,.pwrap button:focus-visible,#loginBtn:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 .banner{position:relative;display:grid;grid-template-columns:1fr 1fr;height:clamp(150px,15vw,210px);width:calc(100% - 2*clamp(12px,3vw,36px));max-width:1208px;margin:16px auto 0;border-radius:12px;background:var(--navy);overflow:hidden}
@@ -59,7 +60,9 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:18px}
 .lleft h2{margin:0;font-size:clamp(32px,4.2vw,46px);line-height:1.06;font-weight:900;text-transform:uppercase;letter-spacing:.5px;color:#fff}
 .lleft p{margin:24px 0 0;font-size:19px;line-height:1.5;color:#fff}
 .lroad{margin-top:auto;width:calc(100% + 64px);max-width:none;margin-left:-32px;margin-right:-32px;margin-bottom:-4px;display:block;padding-top:0}
-.lright{padding:32px;display:flex;flex-direction:column;justify-content:center}
+.lright{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.lpic{width:100%;height:clamp(110px,18vh,160px);object-fit:cover;display:block;flex:none}
+.lform{flex:1;padding:26px 32px;display:flex;flex-direction:column;justify-content:center}
 .lright h3{margin:0 0 4px;font-size:22px;font-weight:800;color:#111c2e}
 .lright p{margin:0 0 22px;color:#5b6778;font-size:15px}
 .lright label{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;color:#111c2e;margin-bottom:6px;display:block}
@@ -78,15 +81,18 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:18px}
  .lcard{grid-template-columns:1fr;max-width:480px}
  .lleft{min-height:0;padding:24px 22px}.lleft .logos{margin-bottom:22px}
  .lleft h2{font-size:30px}.lleft p{font-size:16px;margin-top:16px}.lroad{width:calc(100% + 44px);margin-left:-22px;margin-right:-22px;margin-top:20px}
- .lright{padding:24px 22px}
+ .lform{padding:22px}.lpic{height:100px}
  #loginBtn{align-self:stretch}
 }
 @media(max-width:640px){
- header{padding:12px 14px 16px}
- header .top{display:flex;flex-direction:column;align-items:stretch;gap:12px}
- .headright{order:-1;justify-content:flex-end}
- .tag{display:none}
- h1{font-size:19px;line-height:1.2}header p{font-size:13px}
+ header{padding:10px 12px;position:relative}
+ header .top{display:block}
+ .headleft{display:block}
+ .hlogo{height:auto;width:calc(100% - 100px);max-width:260px}
+ .htitle{border-left:0;padding-left:0;margin-top:8px}
+ .headright{position:absolute;top:10px;right:12px}
+ .hbtn{padding:5px 11px}
+ h1{font-size:16px}header p{font-size:12px}
  .banner{height:96px;width:100%;max-width:none;margin:0;border-radius:0}
  main{padding-top:14px}
  .toolbar{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}
@@ -135,6 +141,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:18px}
     <img class="lroad" src="assets/logo-road.png" alt="Moving as one">
    </div>
    <div class="lright">
+    <img class="lpic" style="object-position:center 62%" src="assets/scania-truck.jpg" alt="Scania Truck" onerror="this.style.display='none'">
+    <div class="lform">
     <h3>Masuk dashboard</h3>
     <p>Gunakan password dari panitia (perusahaan atau peserta).</p>
     <label for="pw">Password</label>
@@ -144,6 +152,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:18px}
     </div>
     <button id="loginBtn" type="button">Masuk</button>
     <div id="loginMsg" role="alert"></div>
+    </div>
+    <img class="lpic" style="object-position:center 58%" src="assets/scania-bus.jpg" alt="Scania Bus" onerror="this.style.display='none'">
    </div>
   </div>
  </div>
