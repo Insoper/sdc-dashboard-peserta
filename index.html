@@ -76,26 +76,28 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:18px}
 #loginBtn:hover{background:#e6b800}#loginBtn:disabled{opacity:.8;cursor:progress}
 #loginMsg{margin-top:12px;font-size:13px;color:#c0392b}#loginMsg:empty{display:none}
 /* === Responsif === */
+.lroad-m{display:none}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi:last-child{grid-column:1/-1}}
 @media(max-width:720px){
  .ltop{display:none}
- .lmain{padding:12px;align-items:flex-start}
- .lcard{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);max-width:480px;height:calc(100vh - 24px);height:calc(100dvh - 24px);min-height:560px}
- .lleft{min-height:0;padding:14px 16px 0}
- .lleft .logos{margin-bottom:10px}
- .lleft h2{font-size:clamp(20px,6vw,26px);line-height:1.05}
- .lleft p{font-size:13px;line-height:1.4;margin-top:8px}
- .lroad{width:calc(100% + 32px);margin:8px -16px 0}
- .lright{min-height:0}
- .lpic{height:auto;flex:1 1 0;min-height:36px;width:calc(100% - 12px);margin:6px;border-radius:8px}
- .lform{flex:none;padding:8px 16px 10px}
- .lright h3{font-size:16px;margin-bottom:2px}
- .lright p{font-size:12px;line-height:1.35;margin-bottom:8px}
- .lright label{font-size:12px;margin-bottom:4px}
- .pwrap input{padding:8px 46px 8px 12px}
- .pwrap button{width:34px;height:34px}
- #loginBtn{align-self:stretch;margin-top:10px;padding:10px 24px}
- #loginMsg{margin-top:6px}
+ .lmain{padding:14px;align-items:flex-start}
+ .lcard{grid-template-columns:1fr;grid-template-rows:auto auto auto;max-width:480px;height:auto;min-height:0}
+ .lleft{min-height:0;padding:22px 20px 18px}
+ .lleft .logos{margin-bottom:16px}
+ .lleft h2{font-size:clamp(26px,7vw,34px);line-height:1.1}
+ .lleft p{font-size:clamp(14px,3.8vw,17px);line-height:1.45;margin-top:14px}
+ .lleft .lroad{display:none}
+ .lroad-m{display:block;width:100%;height:auto;background:var(--brand);padding:8px 0 6px}
+ .lright{min-height:0;justify-content:flex-start}
+ .lpic{height:auto;aspect-ratio:2.3/1;flex:none;min-height:0;width:calc(100% - 16px);margin:8px;border-radius:10px}
+ .lform{flex:none;padding:14px 20px 16px}
+ .lright h3{font-size:clamp(18px,4.8vw,22px);margin-bottom:4px}
+ .lright p{font-size:clamp(13px,3.6vw,15px);line-height:1.4;margin-bottom:14px}
+ .lright label{font-size:14px;margin-bottom:6px}
+ .pwrap input{padding:13px 46px 13px 14px;border-radius:8px}
+ .pwrap button{width:40px;height:40px}
+ #loginBtn{align-self:stretch;margin-top:14px;padding:14px 24px;border-radius:8px}
+ #loginMsg{margin-top:10px}
 }
 @media(max-width:640px){
  header{padding:10px 12px;position:relative}
@@ -168,6 +170,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:18px}
     </div>
     <img class="lpic" style="object-position:center 58%" src="assets/scania-bus.jpg" alt="Scania Bus" onerror="this.style.display='none'">
    </div>
+   <img class="lroad-m" src="assets/logo-road.png" alt="Moving as one">
   </div>
  </div>
 </div>
