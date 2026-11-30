@@ -1,19 +1,24 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scania Driver Competition 2026 — Dashboard Customer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
-:root{--navy:#142744;--navy2:#203b61;--red:#c92535;--yellow:#f6c900;--bg:#f3f5f8;--ink:#18263b;--muted:#6b7789;--line:#e2e7ee;--green:#21865a}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);font:14px/1.45 "Segoe UI",Arial,sans-serif;color:var(--ink)}
-header{background:linear-gradient(115deg,var(--navy),#1d3557);color:#fff;padding:25px clamp(16px,4vw,48px);border-bottom:5px solid var(--yellow)}
+:root{--brand:#0b2242;--navy:#142744;--navy2:#203b61;--red:#c92535;--yellow:#f5c400;--bg:#f3f5f8;--ink:#18263b;--muted:#6b7789;--line:#e2e7ee;--green:#21865a}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);font:14px/1.45 "Inter","Segoe UI",Arial,sans-serif;color:var(--ink)}
+/* === Header dashboard === */
+header{background:var(--brand);color:#fff;padding:18px clamp(16px,4vw,48px) 22px;border-bottom:4px solid var(--yellow)}
 header .top{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
-h1{font-size:clamp(20px,3vw,30px);margin:0;letter-spacing:.5px}header p{margin:5px 0 0;color:#d9e3f0}
+.headleft{flex:1 1 0;min-width:0}
+.hlogo{height:clamp(30px,3.2vw,42px);width:auto;max-width:100%;display:block;margin:0 0 16px -2px}
+h1{font-size:clamp(20px,3vw,30px);margin:0;letter-spacing:.5px;font-weight:800}header p{margin:5px 0 0;color:#d0dcec}
 .tag{border:1px solid #ffffff55;border-radius:20px;padding:7px 12px;font-size:11px;letter-spacing:1px}
-/* === Logo & banner === */
-.headleft{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:16px;background:#fff;padding:9px 16px;border-radius:10px}
-.brand img{height:48px;width:auto;max-width:150px;object-fit:contain;display:block}.brand img:first-child{height:58px;max-width:200px}
-.brand .sep{width:1px;height:30px;background:var(--line)}
+.headright{display:flex;align-items:center;gap:12px;flex-wrap:wrap;flex:none}
+@media(max-width:1500px){.tag{display:none}}
+.hbtn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #ffffff66;border-radius:20px;background:transparent;color:#fff;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+#logoutBtn{background:var(--red);border-color:var(--red);color:#fff}#logoutBtn:hover{background:#a81d2b;border-color:#a81d2b}.hbtn svg{width:16px;height:16px}
+.hbtn:focus-visible,.pwrap button:focus-visible,#loginBtn:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 .banner{position:relative;display:grid;grid-template-columns:1fr 1fr;height:clamp(150px,15vw,210px);width:calc(100% - 2*clamp(12px,3vw,36px));max-width:1208px;margin:16px auto 0;border-radius:12px;background:var(--navy);overflow:hidden}
 .banner img:first-child{object-position:center 62%}.banner img:last-child{object-position:center 58%}
 .banner img{width:100%;height:100%;object-fit:cover;display:block}
@@ -24,7 +29,7 @@ main{max-width:1280px;margin:auto;padding:22px clamp(12px,3vw,36px) 40px}
 .toolbar{padding:15px;display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:16px}
 .field{display:flex;flex-direction:column;gap:5px;min-width:150px;flex:1}label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
 select,input[type=file]{width:100%;border:1px solid #d5dce6;border-radius:8px;padding:10px;background:#fff;color:var(--ink);min-height:40px}
-.upload{max-width:260px}.sync{max-width:260px}#logoutBtn,#refreshBtn{padding:9px 14px;border:1px solid #cfd6e0;border-radius:8px;background:#fff;cursor:pointer;font-weight:600}#logoutBtn:hover,#refreshBtn:hover{background:#f2f4f7}
+.upload{max-width:260px}.sync{max-width:260px}#refreshBtn{padding:9px 14px;border:1px solid #cfd6e0;border-radius:8px;background:#fff;cursor:pointer;font-weight:600}#refreshBtn:hover{background:#f2f4f7}
 .who{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 2px 12px}.who h2{margin:0;font-size:22px;color:var(--navy)}.small{font-size:12px;color:var(--muted)}
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin-bottom:16px}
 .kpi{padding:16px}.kpi .label{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase}.kpi .value{font-size:27px;font-weight:750;margin-top:4px;color:var(--navy)}.kpi .unit{font-size:12px;font-weight:600;color:var(--muted);margin-left:4px}
@@ -38,22 +43,50 @@ svg{width:100%;height:auto;display:block}
 .scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}th{text-align:left;background:#f2f5f9;color:#506078;padding:10px 9px;white-space:nowrap;font-size:10px;text-transform:uppercase;letter-spacing:.35px}td{padding:10px 9px;border-bottom:1px solid #edf0f4}tbody tr:hover{background:#fafbfd}
 .empty{padding:25px;text-align:center;color:var(--muted)}
 footer{text-align:center;color:var(--muted);font-size:11px;margin-top:18px}
+/* === Ikon loading === */
+.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;margin-right:8px;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation-duration:2s}}
+#refreshBtn:disabled{opacity:.7;cursor:progress}
+/* === Jendela login (mengikuti tampilan halaman ujian) === */
+#login{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;background:#edf0f5;overflow:auto}
+.ltop{background:var(--brand);border-bottom:3px solid var(--yellow);padding:10px clamp(14px,2vw,22px);flex:none}
+.ltop img{height:34px;width:auto;max-width:100%;display:block}
+.lmain{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.lcard{display:grid;grid-template-columns:1.02fr 1fr;width:100%;max-width:960px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 12px 40px #0b224226}
+.lleft{background:var(--brand);color:#fff;padding:32px;display:flex;flex-direction:column;min-height:518px}
+.lleft .logos{width:100%;height:auto;display:block;margin-bottom:34px}
+.lleft h2{margin:0;font-size:clamp(32px,4.2vw,46px);line-height:1.06;font-weight:900;text-transform:uppercase;letter-spacing:.5px;color:#fff}
+.lleft p{margin:24px 0 0;font-size:19px;line-height:1.5;color:#fff}
+.lroad{margin-top:auto;width:calc(100% + 64px);max-width:none;margin-left:-32px;margin-right:-32px;margin-bottom:-4px;display:block;padding-top:0}
+.lright{padding:32px;display:flex;flex-direction:column;justify-content:center}
+.lright h3{margin:0 0 4px;font-size:22px;font-weight:800;color:#111c2e}
+.lright p{margin:0 0 22px;color:#5b6778;font-size:15px}
+.lright label{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;color:#111c2e;margin-bottom:6px;display:block}
+.pwrap{position:relative}
+.pwrap input{width:100%;padding:11px 46px 11px 12px;border:1px solid #cfd6e0;border-radius:6px;font-size:16px;font-family:inherit;background:#e8f0fd}
+.pwrap input:focus{outline:2px solid var(--navy2);outline-offset:0;border-color:transparent}
+.pwrap button{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:none;cursor:pointer;color:#6b7789;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.pwrap button:hover{background:#f2f4f7;color:var(--navy)}
+.pwrap svg{width:20px;height:20px}.pwrap .ico-off{display:none}.pwrap.show .ico-on{display:none}.pwrap.show .ico-off{display:block}
+#loginBtn{margin-top:18px;align-self:flex-start;padding:12px 24px;border:0;border-radius:6px;background:var(--yellow);color:#111;font:inherit;font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#loginBtn:hover{background:#e6b800}#loginBtn:disabled{opacity:.8;cursor:progress}
+#loginMsg{margin-top:12px;font-size:13px;color:#c0392b}#loginMsg:empty{display:none}
+/* === Responsif === */
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi:last-child{grid-column:1/-1}}
+@media(max-width:720px){
+ .lcard{grid-template-columns:1fr;max-width:480px}
+ .lleft{min-height:0;padding:24px 22px}.lleft .logos{margin-bottom:22px}
+ .lleft h2{font-size:30px}.lleft p{font-size:16px;margin-top:16px}.lroad{width:calc(100% + 44px);margin-left:-22px;margin-right:-22px;margin-top:20px}
+ .lright{padding:24px 22px}
+ #loginBtn{align-self:stretch}
+}
 @media(max-width:640px){
- header{padding:16px 14px 14px}
- header .top{display:grid;grid-template-columns:1fr auto;gap:12px 10px;align-items:center}
- .headleft{display:contents}
- header .top{align-items:stretch}
- .brand{grid-column:1;justify-self:start}
- header .brand{padding:6px 10px;gap:8px;align-items:center}
- header .brand img:first-child{width:100px;height:auto;max-width:100px}
- header .brand img:last-child{width:78px;height:auto;max-width:78px}
- .lcard .brand img{height:30px;max-width:100px}.lcard .brand img:first-child{height:38px;max-width:130px}
- .htitle{grid-column:1/-1;grid-row:2}
- h1{font-size:19px;line-height:1.2}header p{font-size:13px}
- .headright{grid-column:2;grid-row:1;align-items:stretch}
+ header{padding:12px 14px 16px}
+ header .top{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+ .headright{order:-1;justify-content:flex-end}
  .tag{display:none}
- .hbtn{padding:0 14px;height:100%}
+ h1{font-size:19px;line-height:1.2}header p{font-size:13px}
  .banner{height:96px;width:100%;max-width:none;margin:0;border-radius:0}
  main{padding-top:14px}
  .toolbar{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}
@@ -64,7 +97,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:18px}
  .kpis{gap:10px}.kpi{padding:12px}.kpi .value{font-size:23px}.kpi .label{font-size:10px}
  .panel{padding:14px}
  .chip{padding:8px 12px}
- #login{padding:12px}.lcard{padding:25px 20px 22px}
  .scroll{overflow:visible}
  table.hist,table.hist tbody{display:block}
  table.hist thead{display:none}
@@ -76,48 +108,11 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:18px}
  table.hist td:first-child::before{content:none}
 }
 @media(max-width:380px){.kpi .value{font-size:20px}.kpi .unit{display:block;margin:0}}
-/* === Header: tombol keluar === */
-.headleft{flex:1 1 0;min-width:0}
-.headright{display:flex;align-items:center;gap:12px;flex-wrap:wrap;flex:none}
-@media(max-width:1500px){.tag{display:none}}
-.hbtn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #ffffff66;border-radius:20px;background:transparent;color:#fff;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
-#logoutBtn{background:var(--red);border-color:var(--red);color:#fff}#logoutBtn:hover{background:#a81d2b;border-color:#a81d2b}.hbtn svg{width:16px;height:16px}
-.hbtn:focus-visible,.pwrap button:focus-visible,#loginBtn:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
-/* === Ikon loading === */
-.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;margin-right:8px;flex:none}
-@keyframes sp{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.spin{animation-duration:2s}}
-#refreshBtn:disabled{opacity:.7;cursor:progress}
-/* === Jendela login === */
-#login{position:fixed;inset:0;z-index:99;display:flex;padding:16px;background:#0b1f3a;overflow:auto}
-#login .bg{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
-#login .bg img{width:100%;height:100%;object-fit:cover;display:block}
-#login .bg::after{content:"";position:absolute;inset:0;background:rgba(11,31,58,.84)}
-.lwrap{position:relative;z-index:1;width:100%;max-width:420px;margin:auto}
-.lcard{position:relative;overflow:hidden;background:#fff;border-radius:14px;padding:29px 28px 26px;box-shadow:0 20px 50px #0009}
-.lcard::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--yellow)}
-.lcard .brand{justify-content:center;padding:0 0 14px;margin:0 0 16px;border-radius:0;border-bottom:1px solid var(--line)}
-.lcard h2{margin:0 0 4px;font-size:18px;color:var(--navy)}
-.lcard p{margin:0 0 16px;color:#667;font-size:13px}
-.pwrap{position:relative}
-.pwrap input{width:100%;padding:11px 46px 11px 12px;border:1px solid #cfd6e0;border-radius:8px;font-size:16px;font-family:inherit}
-.pwrap input:focus{outline:2px solid var(--navy2);outline-offset:0;border-color:transparent}
-.pwrap button{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:none;cursor:pointer;color:#6b7789;border-radius:8px;display:flex;align-items:center;justify-content:center}
-.pwrap button:hover{background:#f2f4f7;color:var(--navy)}
-.pwrap svg{width:20px;height:20px}.pwrap .ico-off{display:none}.pwrap.show .ico-on{display:none}.pwrap.show .ico-off{display:block}
-#loginBtn{margin-top:12px;width:100%;padding:11px;border:0;border-radius:8px;background:#f5c400;color:#111;font:inherit;font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-#loginBtn:hover{background:#e6b800}#loginBtn:disabled{opacity:.8;cursor:progress}
-#loginMsg{margin-top:10px;font-size:13px;color:#c0392b}#loginMsg:empty{display:none}
-.lfoot{margin-top:14px;text-align:center;font-size:11px;color:#a9bbd2}
 </style></head>
 <body>
 <header><div class="top">
  <div class="headleft">
-  <div class="brand">
-   <img src="assets/logo-ut.png" alt="United Tractors" onerror="this.style.display='none'">
-   <span class="sep"></span>
-   <img src="assets/logo-scania.png" alt="Scania" onerror="this.style.display='none'">
-  </div>
+  <img class="hlogo" src="assets/logo-header.png" alt="Scania · 70 Tahun Astra · United Tractors">
   <div class="htitle"><h1>SCANIA DRIVER COMPETITION 2026</h1><p>Dashboard Customer · Progress Peningkatan Driver</p></div>
  </div>
  <div class="headright">
@@ -130,27 +125,27 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:18px}
  <img src="assets/scania-bus.jpg" alt="Scania Bus" onerror="this.remove();document.querySelector('.banner').classList.add('single')">
 </div>
 <div id="login">
- <div class="bg">
-  <img src="assets/scania-truck.jpg" alt="" onerror="var p=this.parentNode;this.remove();p.style.gridTemplateColumns='1fr'">
-  <img src="assets/scania-bus.jpg" alt="" onerror="var p=this.parentNode;this.remove();p.style.gridTemplateColumns='1fr'">
- </div>
- <div class="lwrap">
+ <div class="ltop"><img src="assets/logo-header.png" alt="Scania · 70 Tahun Astra · United Tractors"></div>
+ <div class="lmain">
   <div class="lcard">
-   <div class="brand">
-    <img src="assets/logo-ut.png" alt="United Tractors" onerror="this.style.display='none'">
-    <span class="sep"></span>
-    <img src="assets/logo-scania.png" alt="Scania" onerror="this.style.display='none'">
+   <div class="lleft">
+    <img class="logos" src="assets/logo-header.png" alt="Scania · 70 Tahun Astra · United Tractors">
+    <h2>Scania Driver Competition 2026</h2>
+    <p>Pantau progres peningkatan driver Anda: keselamatan, produktivitas, dan efisiensi bahan bakar.</p>
+    <img class="lroad" src="assets/logo-road.png" alt="Moving as one">
    </div>
-   <h2>SCANIA DRIVER COMPETITION 2026</h2>
-   <p>Masukkan password Anda (perusahaan atau peserta) untuk melihat progres driver.</p>
-   <div class="pwrap" id="pwWrap">
-    <input id="pw" type="password" placeholder="Password" autocomplete="off" aria-label="Password">
-    <button id="pwToggle" type="button" aria-label="Tampilkan password" aria-pressed="false"><svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button>
+   <div class="lright">
+    <h3>Masuk dashboard</h3>
+    <p>Gunakan password dari panitia (perusahaan atau peserta).</p>
+    <label for="pw">Password</label>
+    <div class="pwrap" id="pwWrap">
+     <input id="pw" type="password" placeholder="Password" autocomplete="off" aria-label="Password">
+     <button id="pwToggle" type="button" aria-label="Tampilkan password" aria-pressed="false"><svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button>
+    </div>
+    <button id="loginBtn" type="button">Masuk</button>
+    <div id="loginMsg" role="alert"></div>
    </div>
-   <button id="loginBtn" type="button">Masuk</button>
-   <div id="loginMsg" role="alert"></div>
   </div>
-  <div class="lfoot">Scania Driver Competition 2026 · United Tractors</div>
  </div>
 </div>
 <main>
@@ -219,7 +214,7 @@ function drawChart(recs){
  for(let v=lo;v<=hi+1e-9;v+=p.step){s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#e2e7ee"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#6b7789">${fmt(v,0)}</text>`}
  if(pts.length>1)s+=`<polyline fill="none" stroke="#203b61" stroke-width="3" stroke-linejoin="round" points="${pts.map((q,i)=>x(i)+','+y(q.v)).join(' ')}"/>`;
  pts.forEach((q,i)=>{const last=i===pts.length-1,showV=!(narrow&&pts.length>6)||i===0||last,showX=!(narrow&&pts.length>8)||i%2===0||last;
-  s+=`<circle cx="${x(i)}" cy="${y(q.v)}" r="${last?7:5}" fill="${last?'#f6c900':'#fff'}" stroke="#203b61" stroke-width="3"/>`
+  s+=`<circle cx="${x(i)}" cy="${y(q.v)}" r="${last?7:5}" fill="${last?'#f5c400':'#fff'}" stroke="#203b61" stroke-width="3"/>`
    +(showV?`<text x="${x(i)}" y="${y(q.v)-13}" text-anchor="middle" font-size="12" font-weight="700" fill="#142744">${fmt(q.v,p.d)}</text>`:'')
    +(showX?`<text x="${x(i)}" y="${H-14}" text-anchor="middle" font-size="12" fill="#6b7789">${esc(q.x)}</text>`:'');
  });
