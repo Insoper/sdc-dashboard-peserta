@@ -272,7 +272,7 @@ $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)
 function parseDate(v){if(v instanceof Date)return v.toISOString().slice(0,10);if(typeof v==='number'){let d=XLSX.SSF.parse_date_code(v);return d?`${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`:''}return String(v||'')}
 /* ====== KONFIGURASI ======
    URL Web App Google Apps Script (berakhiran /exec). */
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxqPVCWSSr1JgBZ3d_CwQ0Byd7IBTq_GbIeMJXyIdz43RwEafFAlBlTOumbBbz_7SRp/exec';
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzHQlg2-n3er2SIv8Ndrs3kY8bkRLjHF1ojAPRuo49cf9KJqJOJ-D2k9H21B2j7OQm-/exec';
 const AUTO_REFRESH_MIN = 5;
 let session=null,timer=null;
 function parseRows(arr){
